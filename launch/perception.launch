@@ -1,0 +1,11 @@
+<launch>
+    <node pkg="perception_pkg" type="ransac_node" name="ransac_node" output="screen">
+        <param name="topic_input" value="/livox/lidar"/>
+        <param name="topic_output" value="/ransac_output"/>
+        <param name="z_threshold" value="0.15"/>
+    </node>
+
+    <node pkg="perception_pkg" type="cluster_node" name="cluster_node" output="screen">
+        <remap from="/vlp/ransac/ransac_output" to="/ransac_output"/>
+    </node>
+</launch>
